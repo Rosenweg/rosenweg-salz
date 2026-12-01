@@ -11,6 +11,10 @@ void main() {
   test('Technik und Praesident gruen, Ausschuss/Verwaltung/Bewohner bleiben rot', () {
     expect(gruppeAusRechten(salzApp, _r(['technik'])), RosenwegGruppe.technik);
     expect(gruppeAusRechten(salzApp, _r(['praesident'])), RosenwegGruppe.technik);
+    final admin = Rechte.ausAuthMe({
+      'user': {'groups': <String>[], 'permissions': <String, String>{}, 'role': 'admin', 'isAdmin': true},
+    });
+    expect(gruppeAusRechten(salzApp, admin), RosenwegGruppe.technik);
     expect(gruppeAusRechten(salzApp, _r(['stweg3-ausschuss'])), RosenwegGruppe.bewohner);
     expect(gruppeAusRechten(salzApp, _r(['verwaltung'])), RosenwegGruppe.bewohner);
     expect(gruppeAusRechten(salzApp, _r(['r9-bewohner'])), RosenwegGruppe.bewohner);

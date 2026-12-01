@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.1.0+8
+version: 1.1.2+10
 
 environment:
   sdk: ^3.13.4
@@ -41,7 +41,7 @@ dependencies:
   rosenweg_basis:
     git:
       url: https://github.com/Rosenweg/rosenweg-basis.git
-      ref: e278645055914ad04c1cfd20f7d36cb016e9994d # TODO vor dem Merge: Tag v0.9.2 (fix/gruppenfarbe-zuverlaessig, basis-PR #62)
+      ref: v0.11.1
   mobile_scanner: ^7.5.0
   http: ^1.6.0
   shared_preferences: ^2.5.6
@@ -71,8 +71,6 @@ flutter:
     - assets/logo/rosenweg-salz-klein.png
     - assets/logo/rosenweg-salz-technik-512.png
     - assets/logo/rosenweg-salz-technik-klein.png
-    - assets/logo/rosenweg-salz-verwaltung-512.png
-    - assets/logo/rosenweg-salz-verwaltung-klein.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
