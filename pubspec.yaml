@@ -71,6 +71,8 @@ flutter:
     - assets/logo/rosenweg-salz-klein.png
     - assets/logo/rosenweg-salz-technik-512.png
     - assets/logo/rosenweg-salz-technik-klein.png
+    - assets/logo/rosenweg-salz-verwaltung-512.png
+    - assets/logo/rosenweg-salz-verwaltung-klein.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
