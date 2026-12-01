@@ -11,7 +11,7 @@
 set -eu
 BASIS="${1:-../rosenweg-basis}"
 # Weitere Gruppenfarben (lib: farbGruppen): Logos, Android-Aliasse, iOS alternate icons
-FARBEN="technik"
+FARBEN="verwaltung technik"
 FARBEN="$FARBEN" sh "$BASIS/werkzeug/logo/app-symbole.sh" . rosenweg-salz "Rosenweg Salz" \
   "$BASIS/werkzeug/logo/zeichen/salz.svg" bewohner
 python3 "$BASIS/werkzeug/logo/farben-einbauen.py" . --standard bewohner --farben $FARBEN >/dev/null
