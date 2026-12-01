@@ -41,12 +41,13 @@ oder bei einer neuen Basis-Version den Tag in `pubspec.yaml` erhöhen,
 
 ## Bau auf GitHub
 
-`.github/workflows/android.yml` läuft auf einem GitHub-Runner
+`.github/workflows/app.yml` (gemeinsamer Workflow aus rosenweg-basis) läuft auf einem GitHub-Runner
 (`ubuntu-latest`, nie auf einem eigenen): bei jedem Push auf `main` und jedem PR
 `flutter analyze`, `flutter test` und eine Release-APK. Die APK hängt als
-Artefakt am Lauf (Actions → Lauf → Artifacts). Bei einem Tag `v*` (gleich der
-`version` in `pubspec.yaml`, z. B. `v1.0.0`) entsteht zusätzlich ein
-GitHub-Release mit der APK.
+Artefakt am Lauf (Actions → Lauf → Artifacts). Hebt ein Merge auf `main` die
+`version` in `pubspec.yaml` an (z. B. `1.0.0+1`), legt der Workflow selbst den
+Tag `v<version>` und ein GitHub-Release mit der APK an; von Hand taggen ist
+nicht nötig.
 Mit dem Rosenweg-Signierschlüssel geht die APK dabei auch an
 **www.rosenweg4303.ch/apps** (Anmeldung per GitHub-OIDC, kein Geheimnis; Weg in
 Rosenweg/Website, `pbx/README.md`). Ein Debug-Bau bleibt nur im GitHub-Release.

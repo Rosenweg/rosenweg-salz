@@ -144,9 +144,9 @@ Alle Läufe laufen auf GitHub-Runnern (`ubuntu-latest`, das `.deb` im Container 
 
 | Auslöser | Ergebnis |
 |---|---|
-| Push auf `main`, jeder PR | `flutter analyze`, `flutter test`, Release-APK als Artefakt am Lauf |
-| Tag `v*` (gleich `version` in `pubspec.yaml`, z. B. `v1.0.0`) | zusätzlich GitHub-Release mit der APK |
-| Tag mit Rosenweg-Signatur | APK geht auch an **[rosenweg4303.ch/apps](https://www.rosenweg4303.ch/apps)** (GitHub-OIDC, kein Geheimnis; Weg in Rosenweg/Website, `pbx/README.md`) |
+| Push auf `main`, jeder PR (`.github/workflows/app.yml`, ruft den gemeinsamen Workflow in rosenweg-basis; gebaut werden nur die Plattformen, die sich geändert haben) | `flutter analyze`, `flutter test`, Release-APK und `.deb` |
+| Merge auf `main` mit neuer `version` in `pubspec.yaml` (Tag `v<x.y.z>` gibt es noch nicht) | der Workflow legt den Tag und das GitHub-Release an (Linux, Android; Windows, macOS, iOS kommen nach, sobald sie durch sind) |
+| Release mit Rosenweg-Signatur | Dateien gehen auch an **[rosenweg4303.ch/apps](https://www.rosenweg4303.ch/apps)** (`apps.yml`, GitHub-OIDC, kein Geheimnis; Weg in Rosenweg/Website, `pbx/README.md`), das `.deb` als Pull Request in os-stationen |
 
 Ein Debug-signierter Bau bleibt nur im GitHub-Release. Flutter, JDK und Android-Kommandozeilenwerkzeuge kommen als feste Versionen mit Prüfsumme, zwischen Läufen im `actions/cache`.
 
@@ -154,10 +154,10 @@ Ein Debug-signierter Bau bleibt nur im GitHub-Release. Flutter, JDK und Android-
 
 | Plattform | Bau | Ergebnis | an /apps |
 |---|---|---|---|
-| Linux (Debian 13, amd64) | `.github/workflows/linux.yml` (bei jedem Push/PR); lokal im Bau-Container: `linux/paket/im-container.sh` | `rosenweg-salz_<version>-<bau>_amd64.deb` | bei Tag `v*` (linux-deb) |
-| macOS | `.github/workflows/macos.yml` (Tag, von Hand; öffentlich auch jeder Push/PR); lokal `macos/installer/bauen.sh` | `Rosenweg-Salz-<version>.dmg` | bei Tag `v*` |
-| Windows | `.github/workflows/windows.yml` (Tag, von Hand; öffentlich auch jeder Push/PR), Inno Setup | `Rosenweg-Salz-<version>-Setup.exe` | bei Tag `v*` |
-| iOS | `.github/workflows/macos.yml`, Job `ios`: Bau ohne Signatur | unsigniertes `.ipa` als Artefakt | nein (braucht Apple Developer Program) |
+| Linux (Debian 13, amd64) | `.github/workflows/app.yml` (wiederverwendbar aus rosenweg-basis; nur wenn sich Linux-Teile geändert haben); lokal im Bau-Container: `linux/paket/im-container.sh` | `rosenweg-salz_<version>-<bau>_amd64.deb` | beim Release (`apps.yml`) |
+| macOS | `app.yml`, nur beim Release oder von Hand mit `mac`; lokal `macos/installer/bauen.sh` | `Rosenweg-Salz-<version>.dmg` | beim Release |
+| Windows | `app.yml`, Inno Setup mit Rauchtest (Installieren, Starten) | `Rosenweg-Salz-<version>-Setup.exe` | beim Release |
+| iOS | `app.yml`, Job `ios`: Bau ohne Signatur, nur beim Release oder von Hand mit `mac` | unsigniertes `.ipa` als Artefakt | nein (braucht Apple Developer Program) |
 
 **Linux-Paket** (Muster rosenweg-profil / rosenweg-vm): das Flutter-Bündel
 liegt unter `/opt/rosenweg-salz`, Starter `rosenweg-salz`, Desktop-Datei
