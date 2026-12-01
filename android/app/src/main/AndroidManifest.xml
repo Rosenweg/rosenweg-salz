@@ -39,6 +39,17 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
+            android:name=".SymbolVerwaltung"
+            android:targetActivity=".MainActivity"
+            android:icon="@mipmap/ic_launcher_verwaltung"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
             android:name=".SymbolTechnik"
             android:targetActivity=".MainActivity"
             android:icon="@mipmap/ic_launcher_technik"

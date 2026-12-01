@@ -2,6 +2,8 @@
 import 'package:flutter/painting.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
+import 'salz/salz_api.dart';
+
 /// Angaben der App fuer rosenweg_basis. kennung = applicationId = Schema des
 /// Ruecksprungs (ch.rosenweg4303.salz:/anmeldung, in Authentik eintragen).
 const salzApp = RosenwegApp(
@@ -13,5 +15,16 @@ const salzApp = RosenwegApp(
   // Anmeldeschirm in der Gruppenfarbe (rosenweg_basis 0.6.1), wie das Logo
   gruppe: RosenwegGruppe.bewohner,
   // Farbe nach freigeschalteter Funktion (rosenweg-basis docs/gruppenfarbe.md): Technik/Praesident: alle Lager, neue Sorten erfassen
-  farbGruppen: {RosenwegGruppe.technik},
+  // Technik/Praesident/Admin gruen (aus den Rechten); blau nur, wer alle Lager
+  // und neue Sorten erfassen darf, ohne Technik zu sein (Hauswart, SALZ_GRUPPEN
+  // des Servers): das steht nur in /api/salz/ich. Ausschuss/Verwaltung bleiben rot.
+  farbGruppen: {RosenwegGruppe.technik, RosenwegGruppe.verwaltung},
+  farbNurPruefer: true,
+  farbPruefer: salzFarbe,
 );
+
+/// Farbe nach `/api/salz/ich`: darf_sorten_erfassen = Hauswart u. a. = blau.
+Future<RosenwegGruppe?> salzFarbe(RosenwegSitzung sitzung) async {
+  final ich = await SalzApi(sitzung.api).ich();
+  return ich.darfSortenErfassen ? RosenwegGruppe.verwaltung : null;
+}
