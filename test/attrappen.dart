@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Attrappen fuer Tests: Salz-API, Transport und App-Rahmen ohne Server.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 import 'package:rosenweg_salz/oberflaeche/salz_haupt.dart';
 import 'package:rosenweg_salz/oberflaeche/umgebung.dart';
