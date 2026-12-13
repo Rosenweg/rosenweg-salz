@@ -2,7 +2,7 @@
 // Desktop (Linux-Stationen, macOS, Windows): kein Kamera-Scan, sondern ein
 // Eingabefeld, in das auch ein USB-Barcode-Scanner tippt (Ziffern + Enter).
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rosenweg_salz/oberflaeche/scanner_seite.dart';
 

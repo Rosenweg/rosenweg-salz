@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Das Rosenweg-Thema (rosenweg_basis) mit grossen Knoepfen: die App wird
 /// im Keller mit einer Hand bedient, oft mit Handschuhen.
