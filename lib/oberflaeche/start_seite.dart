@@ -143,25 +143,25 @@ class _StartSeiteState extends State<StartSeite> {
               : FarbLogo(sitzung: widget.umgebung.sitzung!, klein: true),
           titel: const Text('Rosenweg Salz'),
           maxBreite: null,
+          // Konto-Menue der Basis: Einstellungen, Über, Abmelden (am geteilten Telefon ohne)
+          sitzung: widget.umgebung.sitzung,
           aktionen: [
             if (breit)
               IconButton(key: const Key('neu-laden'), tooltip: 'Neu laden (F5)', onPressed: _laedt ? null : _laden, icon: const Icon(Icons.refresh)),
-            PopupMenuButton<String>(
-              onSelected: (w) => switch (w) {
-                'ab' => _abmelden(),
-                'anmeldung' => zeigeAnmeldung(context, widget.umgebung.sitzung!),
-                _ => zeigeUeber(context, salzApp),
-              },
-              itemBuilder: (_) => [
-                // Anmeldung: angemeldet als, womit (Konto, Karte, QR, Handy), Abmelden
-                if (widget.umgebung.sitzung != null)
-                  PopupMenuItem(value: 'anmeldung', child: Text('Anmeldung: ${widget.ich.name ?? 'angemeldet'}'))
-                else
+            // Ohne Sitzung (Tests, Vorfuehrung): kleines Menue mit Abmelden und
+            // Einstellungen; sonst das Konto-Menue der Basis (sitzung: unten).
+            if (widget.umgebung.sitzung == null)
+              PopupMenuButton<String>(
+                onSelected: (w) => switch (w) {
+                  'ab' => _abmelden(),
+                  _ => zeigeEinstellungen(context, salzApp),
+                },
+                itemBuilder: (_) => [
                   PopupMenuItem(enabled: false, child: Text(widget.ich.name ?? 'Angemeldet')),
-                if (widget.umgebung.darfAbmelden) const PopupMenuItem(value: 'ab', child: Text('Abmelden')),
-                const PopupMenuItem(value: 'ueber', child: Text('Über Rosenweg Salz')),
-              ],
-            ),
+                  const PopupMenuItem(value: 'einstellungen', child: Text('Einstellungen')),
+                  if (widget.umgebung.darfAbmelden) const PopupMenuItem(value: 'ab', child: Text('Abmelden')),
+                ],
+              ),
           ],
           // Handy: wie bisher eine Spalte. Desktop: Buchen links, Lager rechts.
           inhalt: RosenwegSpalten(
