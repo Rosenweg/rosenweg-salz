@@ -33,7 +33,7 @@ Was die App kann:
 - **Sack eingefüllt:** ein Scan, ein Sack ist abgebucht.
 - **Übersicht:** Bestand, Reichweite und „Nächster Sack etwa am …“ je Lager.
 - **Rückgängig:** eine Buchung lässt sich gleich danach zurücknehmen.
-- **Erinnerungen:** Mail zum Nachbestellen und am fälligen Tag eine Erinnerung ans Einfüllen (Mail, Web-Push).
+- **Erinnerungen:** Mail zum Nachbestellen und am fälligen Tag eine Erinnerung ans Einfüllen (Mail, Web-Push). Dazu Benachrichtigungen in der App für Hauswarte und Technik (Push über FCM, sonst eigene Verbindung; `lib/abfrage.dart`).
 - **Geteilte Telefone:** läuft auch dort, Anmeldung per Karte.
 
 Rechnen und Erinnern macht der Server (Rosenweg-API `/api/salz`), die App bucht und zeigt an.

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
+import '../abfrage.dart';
 import '../salz/modell.dart';
 import '../salz_app.dart';
 import 'buchen_ablauf.dart';
@@ -29,7 +30,40 @@ class _StartSeiteState extends State<StartSeite> {
   @override
   void initState() {
     super.initState();
+    neueDaten.addListener(_laden);
     _laden();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _benachrichtigungen());
+  }
+
+  void Function()? _abmeldenAbmelden;
+
+  /// Meldungen (Vorrat knapp, naechster Sack) nur fuer Hauswarte und Technik
+  /// ([bekommtMeldungen]): Benachrichtigungen einrichten, Abfrage im
+  /// Hintergrund anmelden, beim ersten Mal um Erlaubnis fragen.
+  bool get _meldungen => widget.umgebung.hintergrund != null && bekommtMeldungen(widget.ich);
+
+  Future<void> _benachrichtigungen() async {
+    final sitzung = widget.umgebung.sitzung;
+    if (!_meldungen || sitzung == null) return;
+    try {
+      _abmeldenAbmelden = sitzung.vorAbmelden(() => HintergrundAbfrage.abmelden(sitzung.app));
+      await Benachrichtigung.einrichten(sitzung.app);
+      await widget.umgebung.hintergrund?.call();
+      final sp = await AppSpeicher.app();
+      if (await sp.lesen('erlaubnis-gefragt') != true) {
+        await sp.schreiben('erlaubnis-gefragt', true);
+        await Benachrichtigung.erlaubnisFragen();
+      }
+    } catch (e) {
+      Protokoll.schreiben('Benachrichtigungen', e);
+    }
+  }
+
+  @override
+  void dispose() {
+    neueDaten.removeListener(_laden);
+    _abmeldenAbmelden?.call();
+    super.dispose();
   }
 
   Future<void> _laden() async {
@@ -38,6 +72,11 @@ class _StartSeiteState extends State<StartSeite> {
     try {
       final l = await widget.umgebung.quelle.lager();
       if (mounted) setState(() { _lager = l; _fehler = null; });
+      // Am Computer gibt es keine Abfrage des Systems: Benachrichtigungen,
+      // solange die App laeuft (Android/iOS macht das der Hintergrund)
+      if (_meldungen && !HintergrundAbfrage.vomSystem && !widget.umgebung.geteiltesTelefon) {
+        await lagerMelden(await AppSpeicher.app('hintergrund'), widget.umgebung.quelle, ich: widget.ich, lager: l);
+      }
     } on NichtAngemeldet catch (e) {
       // Eigenes Handy: die Sitzung wechselt selbst zum Anmeldeschirm.
       if (mounted && widget.umgebung.geteiltesTelefon) setState(() => _fehler = fehlerText(e));

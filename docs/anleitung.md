@@ -28,6 +28,9 @@ sich gleich danach rückgängig machen.
 
 Die Mail zum Nachbestellen geht an die Technik und die Hauswart-Adressen des Lagers;
 am fälligen Tag erinnert die App den Hauswart ans Einfüllen (Mail, Web-Push).
+Dieselben Meldungen zeigt die App als Benachrichtigung („Salz nachbestellen“, „Nächster Sack“) –
+für Hauswarte und Technik, auf Android sofort (Google FCM, sonst eigene Verbindung zum Rosenweg;
+spätestens nach 15 Minuten), auch bei geschlossener App. Ist nachbestellt bzw. eingefüllt, verschwindet sie.
 
 ## Auf den geteilten Rosenweg-Telefonen
 

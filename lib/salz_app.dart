@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:rosenweg_basis/rosenweg_basis.dart';
 
@@ -28,3 +29,7 @@ Future<RosenwegGruppe?> salzFarbe(RosenwegSitzung sitzung) async {
   final ich = await SalzApi(sitzung.api).ich();
   return ich.darfSortenErfassen ? RosenwegGruppe.verwaltung : null;
 }
+
+/// Zaehlt Push-Meldungen bei offener App (main.dart, `RosenwegPush.beiNachricht`):
+/// die Startseite laedt dann neu.
+final neueDaten = ValueNotifier<int>(0);
