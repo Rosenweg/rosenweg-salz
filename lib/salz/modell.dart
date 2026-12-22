@@ -31,6 +31,8 @@ class Lager {
     required this.schwelleWochen,
     required this.mindestSaecke,
     required this.meldungSeit,
+    this.meldungZuletzt,
+    this.einfuellenGemeldetFuer,
     this.naechsterSack,
     this.naechsterSackHinweis,
   });
@@ -50,6 +52,8 @@ class Lager {
         schwelleWochen: _zahl(j['schwelle_wochen']) ?? 4,
         mindestSaecke: (j['mindest_saecke'] as num?)?.toInt() ?? 0,
         meldungSeit: _zeit(j['meldung_seit']),
+        meldungZuletzt: _zeit(j['meldung_zuletzt']),
+        einfuellenGemeldetFuer: _tag(j['einfuellen_gemeldet_fuer']),
         naechsterSack: _tag(j['naechster_sack']),
         naechsterSackHinweis: j['naechster_sack_hinweis'] as String?,
       );
@@ -70,6 +74,13 @@ class Lager {
   final double schwelleWochen;
   final int mindestSaecke;
   final DateTime? meldungSeit;
+
+  /// Letzte Meldung "Salz nachbestellen" des Servers (erste oder Erinnerung).
+  final DateTime? meldungZuletzt;
+
+  /// Faelligkeit, fuer die der Server "Naechster Sack" schon gemeldet hat
+  /// (Mail und Push); gleich [naechsterSack] = die Meldung gilt noch.
+  final DateTime? einfuellenGemeldetFuer;
 
   /// Geschaetzter Tag, an dem in der Anlage wieder Platz fuer einen Sack ist
   /// (Server: letzte Einfuellung + ein Sack / Verbrauch; mehrere Saecke auf
