@@ -51,7 +51,7 @@ class _SalzHauptState extends State<SalzHaupt> {
       inhalt = Scaffold(
         body: FehlerAnzeige(
           titel: 'Nicht freigeschaltet',
-          text: 'Du bist angemeldet${ich.name != null ? ' als ${ich.name}' : ''}, aber für den Salzvorrat nicht '
+          text: 'Sie sind angemeldet${ich.name != null ? ' als ${ich.name}' : ''}, aber für den Salzvorrat nicht '
               'freigeschaltet. Bitte bei der Technik melden.',
           nochmals: _pruefen,
         ),
